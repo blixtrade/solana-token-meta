@@ -6,7 +6,8 @@ const args = process.argv.slice(2);
 const flag = (name) => { const i = args.indexOf(name); if (i < 0) return false; args.splice(i, 1); return true; };
 const value = (name) => { const i = args.indexOf(name); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v; };
 const json = flag("--json"), uri = flag("--uri"), help = flag("-h") || flag("--help");
-const rpcUrl = value("--rpc") || process.env.SOLANA_RPC_URL || PUBLIC_RPC;
+const rpcFlag = value("--rpc");
+const rpcUrl = (rpcFlag && rpcFlag.trim()) ? rpcFlag : (process.env.SOLANA_RPC_URL?.trim() || PUBLIC_RPC);
 const mints = args.filter((a) => !a.startsWith("--"));
 if (help || !mints.length) {
   console.log(`solana-token-meta: everything about a Solana token mint, from one RPC call
