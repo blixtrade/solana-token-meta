@@ -9,7 +9,7 @@ export const EXTENSION_NAMES: Record<number, string>;
 export const TOKEN_STANDARDS: string[];
 
 export interface TokenMetaOptions {
-  /** Default: env SOLANA_RPC_URL, else https://api.mainnet-beta.solana.com */
+  /** Default: env SOLANA_RPC_URL, else https://api.mainnet-beta.solana.com. Empty or whitespace values count as unset. */
   rpcUrl?: string;
   /** Default "confirmed". */
   commitment?: "processed" | "confirmed" | "finalized";

@@ -118,7 +118,7 @@ Full reference with every field: [docs/API.md](docs/API.md).
 
 | Option | Default | |
 |---|---|---|
-| `rpcUrl` | `SOLANA_RPC_URL`, else `https://api.mainnet-beta.solana.com` | Any Solana JSON-RPC endpoint |
+| `rpcUrl` | `SOLANA_RPC_URL`, else `https://api.mainnet-beta.solana.com` (empty or whitespace values count as unset) | Any Solana JSON-RPC endpoint |
 | `commitment` | `"confirmed"` | |
 | `timeoutMs` | `15000` | Per RPC call |
 | `metaplex` | `true` | `false` skips the Metaplex PDA (100 mints per call instead of 50) |

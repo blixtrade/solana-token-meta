@@ -18,7 +18,7 @@ Reads many mints, returned in the same order (duplicates allowed). Addresses go 
 
 | Option | Type | Default | |
 |---|---|---|---|
-| `rpcUrl` | string | `process.env.SOLANA_RPC_URL` or `https://api.mainnet-beta.solana.com` | |
+| `rpcUrl` | string | `process.env.SOLANA_RPC_URL` or `https://api.mainnet-beta.solana.com`; empty or whitespace values count as unset | |
 | `commitment` | `"processed" \| "confirmed" \| "finalized"` | `"confirmed"` | |
 | `timeoutMs` | number | `15000` | Per RPC call (`AbortSignal.timeout`) |
 | `metaplex` | boolean | `true` | Also read the Metaplex metadata PDA |

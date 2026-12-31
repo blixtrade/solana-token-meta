@@ -139,3 +139,20 @@ test("resolveUri: trailing-dot, single-label and reserved-range hosts are refuse
   assert.equal(resolveUri("https://example.com./meta.json"), "https://example.com./meta.json");
   assert.equal(resolveUri("https://arweave.net/abc"), "https://arweave.net/abc");
 });
+
+test("empty rpcUrl and empty SOLANA_RPC_URL fall back to PUBLIC_RPC (#6)", async () => {
+  const urls = [];
+  const fetch = async (url) => { urls.push(url); return { ok: true, status: 200, json: async () => ({ result: { context: { slot: 1 }, value: [null, null] } }) }; };
+  const prev = process.env.SOLANA_RPC_URL;
+  try {
+    delete process.env.SOLANA_RPC_URL;
+    await getTokenMetas([MINTS.usdc], { rpcUrl: "", fetch });
+    await getTokenMetas([MINTS.usdc], { rpcUrl: "   ", fetch });
+    process.env.SOLANA_RPC_URL = "";
+    await getTokenMetas([MINTS.usdc], { fetch });
+    process.env.SOLANA_RPC_URL = "  ";
+    await getTokenMetas([MINTS.usdc], { fetch });
+    await getTokenMetas([MINTS.usdc], { rpcUrl: "http://rpc.test", fetch });
+  } finally { if (prev === undefined) delete process.env.SOLANA_RPC_URL; else process.env.SOLANA_RPC_URL = prev; }
+  assert.deepEqual(urls, [PUBLIC_RPC, PUBLIC_RPC, PUBLIC_RPC, PUBLIC_RPC, "http://rpc.test"]);
+});
