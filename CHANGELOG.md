@@ -6,7 +6,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
-- The CLI rejects unknown long options and reports a missing or invalid `--rpc` URL before looking up tokens.
+- An empty or whitespace-only `rpcUrl` option, `--rpc` flag or `SOLANA_RPC_URL` is now treated as unset and falls back to `SOLANA_RPC_URL`, then the public RPC, instead of being used as the URL (#6).
+- The CLI rejects unknown long options, a bare `--rpc` flag and invalid endpoint URLs before looking up tokens (#7).
 
 ## [1.0.1] - 2026-11-17
 

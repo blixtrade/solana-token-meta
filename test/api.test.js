@@ -150,6 +150,16 @@ test("CLI: valid options and duplicate help flags still show help", () => {
   assert.match(result.stdout, /solana-token-meta <mint\.\.\.>/);
 });
 
+test("CLI: --rpc accepts an explicitly empty or whitespace-only value", () => {
+  const cli = fileURLToPath(new URL("../bin/cli.js", import.meta.url));
+  for (const value of ["", "   "]) {
+    const result = spawnSync(process.execPath, [cli, "--rpc", value, "--help"], { encoding: "utf8" });
+    assert.equal(result.status, 0);
+    assert.equal(result.stderr, "");
+    assert.match(result.stdout, /solana-token-meta <mint\.\.\.>/);
+  }
+});
+
 test("live: USDC and PYUSD on the public RPC (LIVE=1 only)", { skip: process.env.LIVE !== "1" }, async () => {
   const [usdc, pyusd] = await getTokenMetas([MINTS.usdc, MINTS.pyusd], { rpcUrl: process.env.SOLANA_RPC_URL || PUBLIC_RPC });
   assert.equal(usdc.metadata.symbol, "USDC");
@@ -164,4 +174,21 @@ test("resolveUri: trailing-dot, single-label and reserved-range hosts are refuse
     assert.equal(resolveUri(u), null, u);
   assert.equal(resolveUri("https://example.com./meta.json"), "https://example.com./meta.json");
   assert.equal(resolveUri("https://arweave.net/abc"), "https://arweave.net/abc");
+});
+
+test("empty rpcUrl and empty SOLANA_RPC_URL fall back to PUBLIC_RPC (#6)", async () => {
+  const urls = [];
+  const fetch = async (url) => { urls.push(url); return { ok: true, status: 200, json: async () => ({ result: { context: { slot: 1 }, value: [null, null] } }) }; };
+  const prev = process.env.SOLANA_RPC_URL;
+  try {
+    delete process.env.SOLANA_RPC_URL;
+    await getTokenMetas([MINTS.usdc], { rpcUrl: "", fetch });
+    await getTokenMetas([MINTS.usdc], { rpcUrl: "   ", fetch });
+    process.env.SOLANA_RPC_URL = "";
+    await getTokenMetas([MINTS.usdc], { fetch });
+    process.env.SOLANA_RPC_URL = "  ";
+    await getTokenMetas([MINTS.usdc], { fetch });
+    await getTokenMetas([MINTS.usdc], { rpcUrl: "http://rpc.test", fetch });
+  } finally { if (prev === undefined) delete process.env.SOLANA_RPC_URL; else process.env.SOLANA_RPC_URL = prev; }
+  assert.deepEqual(urls, [PUBLIC_RPC, PUBLIC_RPC, PUBLIC_RPC, PUBLIC_RPC, "http://rpc.test"]);
 });

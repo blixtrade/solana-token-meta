@@ -1,20 +1,10 @@
 # solana-token-meta
 
-**Solana token metadata and rug check: everything about a token mint, from one RPC call.** Which token program it uses (SPL Token or Token-2022), decimals, supply, mint and freeze authority, every Token-2022 extension, and the name, symbol and uri from either the Token-2022 metadata extension or Metaplex. Zero dependencies.
+Decode SPL Token and Token-2022 mints, Metaplex metadata, Token-2022 TLV extensions, and authority risk flags in a single `getMultipleAccounts` RPC call. Derives Metaplex PDAs locally in plain JavaScript (`node:crypto` + `BigInt`) with zero runtime dependencies.
 
-![dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
-![node: 20+](https://img.shields.io/badge/node-20%2B-blue)
 [![license: MIT](https://img.shields.io/badge/license-MIT-black)](LICENSE)
-[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/grokbot)
-[![GitHub stars](https://img.shields.io/github/stars/blixvip/solana-token-meta?style=social)](https://github.com/blixvip/solana-token-meta/stargazers)
-
-<a href="https://blixvip.com"><img src="assets/blix-hero.jpg" width="100%" alt="BLIX: AI-powered Solana memecoin terminal. Trade memes first."></a>
-
-**[Start trading at blixvip.com →](https://blixvip.com)** &nbsp;·&nbsp; [Docs and guides](https://blixvip.github.io/solana-token-meta/) &nbsp;·&nbsp; [Public API](https://blixvip.com/api) &nbsp;·&nbsp; [MCP server](https://blixvip.com/mcp) &nbsp;·&nbsp; [Discord](https://discord.gg/grokbot)
-
-Built by the team behind **[Blix](https://blixvip.com)**, the Solana memecoin terminal. Reading a coin's mint is the first thing any token page needs; this is that step on its own.
-
-If solana-token-meta saves you time, **[give it a ⭐](https://github.com/blixvip/solana-token-meta)**. It helps other Solana developers find it.
+![node: 20+](https://img.shields.io/badge/node-20%2B-blue)
+![dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
 
 ## The problem
 
@@ -68,7 +58,7 @@ npx github:blixvip/solana-token-meta 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GX
 ```
 
 Several mints at once, `--uri` to fetch the off-chain JSON, `--json` for the full result, `--rpc <url>` for your own endpoint.
-The CLI reports unknown long options and requires an HTTP or HTTPS URL after `--rpc`.
+Unknown long options and a bare `--rpc` flag produce an error. Supply an HTTP or HTTPS URL, or pass an explicitly blank value to use the default endpoint.
 
 Library:
 
@@ -129,7 +119,7 @@ Full reference with every field: [docs/API.md](docs/API.md).
 
 | Option | Default | |
 |---|---|---|
-| `rpcUrl` | `SOLANA_RPC_URL`, else `https://api.mainnet-beta.solana.com` | Any Solana JSON-RPC endpoint |
+| `rpcUrl` | `SOLANA_RPC_URL`, else `https://api.mainnet-beta.solana.com` (empty or whitespace values count as unset) | Any Solana JSON-RPC endpoint |
 | `commitment` | `"confirmed"` | |
 | `timeoutMs` | `15000` | Per RPC call |
 | `metaplex` | `true` | `false` skips the Metaplex PDA (100 mints per call instead of 50) |
@@ -165,37 +155,16 @@ Services this can talk to, and who runs them:
 
 ## Contributing
 
-Pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), run `npm test` (fully offline), and come talk it through on **[Discord](https://discord.gg/grokbot)** before larger changes. `node scripts/capture-fixtures.js` re-captures the test fixtures from mainnet.
+Pull requests and new Token-2022 extension fixtures are welcome. Run `npm test` offline (`node scripts/capture-fixtures.js` refreshes mainnet fixtures). See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Good first issues
+## Related packages
 
-New to the project? These are small, self-contained tasks, each with why, what to do, where, and when it is done:
+- [solana-tx-parse](https://github.com/blixvip/solana-tx-parse) — parse transactions, fees, errors, and balance changes
+- [solana-readonly-mcp](https://github.com/blixvip/solana-readonly-mcp) — read-only Solana MCP server for AI agents
+- [solana-rpc-pool](https://github.com/blixvip/solana-rpc-pool) — multi-endpoint RPC rate limiter and failover
+- [sol-holders](https://github.com/blixvip/sol-holders) — wallet-grouped holder distribution
 
-- [#3 Real fixtures for less common Token-2022 extensions](https://github.com/blixvip/solana-token-meta/issues/3)
-- [#4 Fallback IPFS gateways](https://github.com/blixvip/solana-token-meta/issues/4)
-- [#5 Decode remaining Metaplex fields](https://github.com/blixvip/solana-token-meta/issues/5)
-- [#6 An empty `rpcUrl` is used as the URL instead of falling back](https://github.com/blixvip/solana-token-meta/issues/6)
-- [#7 CLI: unknown flags and `--rpc` without a value are silently ignored](https://github.com/blixvip/solana-token-meta/issues/7)
-- [#8 CLI: `--fail-on` to exit 1 when risk flags are set](https://github.com/blixvip/solana-token-meta/issues/8)
-- [#9 README: an FAQ for the questions people search](https://github.com/blixvip/solana-token-meta/issues/9)
-
-All of them: [good first issue](https://github.com/blixvip/solana-token-meta/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · bigger pieces and integration examples: [help wanted](https://github.com/blixvip/solana-token-meta/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) · everything by area: the [Roadmap](https://github.com/blixvip/solana-token-meta/issues/13) · questions and ideas: [Discussions](https://github.com/blixvip/solana-token-meta/discussions/14). Comment "I'll take this" on an issue before you start.
-
-## Related projects
-
-| | |
-|---|---|
-| [sol-holders](https://github.com/blixvip/sol-holders) | Top holders of a Solana token by wallet, pools and bonding curves left out |
-| [pump-curve](https://github.com/blixvip/pump-curve) | Read a pump.fun bonding curve: price, market cap, progress, migration |
-| [solana-rpc-pool](https://github.com/blixvip/solana-rpc-pool) | Several RPC endpoints behind one client, rate limits respected, failover |
-| [solana-tx-parse](https://github.com/blixvip/solana-tx-parse) | Explain a transaction: fees, errors, transfers, balance changes |
-| [solana-readonly-mcp](https://github.com/blixvip/solana-readonly-mcp) | The same kind of reads, exposed to AI agents over MCP |
-
-## Contributors
-
-Every merged pull request is credited in the release notes. Pick a [good first issue](https://github.com/blixvip/solana-token-meta/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or say hi in the [Discord](https://discord.gg/grokbot).
-
-<a href="https://github.com/blixvip/solana-token-meta/graphs/contributors"><img src="https://contrib.rocks/image?repo=blixvip/solana-token-meta" alt="Contributors to solana-token-meta"></a>
+Extracted from the mint inspection layer in [Blix](https://blixvip.com/trade/). Standalone; does not call any Blix service.
 
 ## License
 

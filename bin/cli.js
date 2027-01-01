@@ -3,7 +3,7 @@
 import { getTokenMetas, riskFlags, PUBLIC_RPC, TokenMetaError } from "../src/index.js";
 
 function parseArgs(args) {
-  const options = { mints: [], json: false, uri: false, help: false, rpcUrl: process.env.SOLANA_RPC_URL || PUBLIC_RPC };
+  const options = { mints: [], json: false, uri: false, help: false };
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
     if (arg === "--json") options.json = true;
@@ -11,8 +11,9 @@ function parseArgs(args) {
     else if (arg === "-h" || arg === "--help") options.help = true;
     else if (arg === "--rpc") {
       const value = args[++i];
-      if (!value || value.startsWith("-")) throw new Error("--rpc requires a URL");
-      if (!URL.canParse(value) || !["http:", "https:"].includes(new URL(value).protocol)) {
+      if (value === undefined || value.startsWith("-")) throw new Error("--rpc requires a URL");
+      // getTokenMetas treats an explicitly blank value as an unset endpoint.
+      if (value.trim() && (!URL.canParse(value) || !["http:", "https:"].includes(new URL(value).protocol))) {
         throw new Error("--rpc must be an HTTP(S) URL");
       }
       options.rpcUrl = value;

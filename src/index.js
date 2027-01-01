@@ -106,7 +106,8 @@ async function mapLimit(items, limit, fn) {
  */
 export async function getTokenMetas(mints, opts = {}) {
   if (!Array.isArray(mints)) throw new InvalidInputError("mints must be an array of addresses");
-  const { rpcUrl = process.env.SOLANA_RPC_URL || PUBLIC_RPC, commitment = "confirmed", metaplex = true, epoch = null, fetchJson = false, uriTimeoutMs = 5_000, uriMaxBytes = 256 * 1024, ipfsGateway, arweaveGateway, fetch: fetchFn, timeoutMs } = opts;
+  const { rpcUrl: rpcOpt, commitment = "confirmed", metaplex = true, epoch = null, fetchJson = false, uriTimeoutMs = 5_000, uriMaxBytes = 256 * 1024, ipfsGateway, arweaveGateway, fetch: fetchFn, timeoutMs } = opts;
+  const rpcUrl = (typeof rpcOpt === "string" && rpcOpt.trim()) ? rpcOpt : (process.env.SOLANA_RPC_URL?.trim() || PUBLIC_RPC);
   for (const m of mints) if (!isAddress(m)) throw new InvalidInputError(`not a Solana address: ${JSON.stringify(m)}`);
   if (!mints.length) return [];
   const per = metaplex ? 2 : 1;
