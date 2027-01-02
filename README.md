@@ -165,6 +165,11 @@ Pull requests and new Token-2022 extension fixtures are welcome. Run `npm test` 
 
 Extracted from the mint inspection layer in [Blix](https://blixvip.com/trade/). Standalone; does not call any Blix service.
 
+
+## 🔌 Hosted API & Data Feeds
+
+Building a trading bot, dashboard, or AI agent? **[memecoinapi.com](https://memecoinapi.com/?utm_source=github&utm_medium=readme&utm_campaign=solana-token-meta)** provides 88+ hosted endpoints for Solana, pump.fun, and multi-chain token data (metadata, rug checks, holders, bundles, wallet PnL, trending, live WebSocket & MCP). **[Get an API key →](https://memecoinapi.com/keys?utm_source=github&utm_medium=readme&utm_campaign=solana-token-meta)**
+
 ## License
 
 MIT
