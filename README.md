@@ -58,6 +58,7 @@ npx github:blixvip/solana-token-meta 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GX
 ```
 
 Several mints at once, `--uri` to fetch the off-chain JSON, `--json` for the full result, `--rpc <url>` for your own endpoint.
+Unknown long options and a bare `--rpc` flag produce an error. Supply an HTTP or HTTPS URL, or pass an explicitly blank value to use the default endpoint.
 
 Library:
 
